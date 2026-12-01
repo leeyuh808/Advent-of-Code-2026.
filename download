@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+*.egg-info/
+
+# Private Advent of Code material: do not commit personal inputs or copied examples
+/inputs/*.txt
+/examples/*.txt
+
+# Credentials and local settings
+.env
+.env.*
+*.session
+session_cookie*
+
+# Editor / operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

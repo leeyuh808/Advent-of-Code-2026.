@@ -1,0 +1,40 @@
+"""Tests for Day {day:02d}.
+
+Example inputs live locally in examples/ and are not published to Git.
+Set EXPECTED_PART1 / EXPECTED_PART2 once you know the example answers.
+"""
+
+from pathlib import Path
+
+import pytest
+
+from days.day{day:02d} import solve_part1, solve_part2
+
+EXAMPLE_FILE = Path(__file__).resolve().parents[1] / "examples" / "day{day:02d}.txt"
+EXPECTED_PART1: int | str | None = None
+EXPECTED_PART2: int | str | None = None
+
+
+def test_functions_exist() -> None:
+    assert callable(solve_part1)
+    assert callable(solve_part2)
+
+
+@pytest.mark.skipif(
+    EXPECTED_PART1 is None or not EXAMPLE_FILE.exists(),
+    reason="Add the local example file and set EXPECTED_PART1",
+)
+def test_part1_example() -> None:
+    assert solve_part1(EXAMPLE_FILE.read_text(encoding="utf-8")) == EXPECTED_PART1
+
+
+@pytest.mark.skipif(
+    EXPECTED_PART2 is None or not EXAMPLE_FILE.exists(),
+    reason="Add the local example file and set EXPECTED_PART2",
+)
+def test_part2_example() -> None:
+    assert solve_part2(EXAMPLE_FILE.read_text(encoding="utf-8")) == EXPECTED_PART2
+
+
+# Add small, hand-written edge-case tests as you learn more about the puzzle.
+# e.g. assert solve_part1("your own small test case") == some_expected_value
